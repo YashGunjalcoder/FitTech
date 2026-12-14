@@ -2,1155 +2,510 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>FitTech Services — Software for local business, mentorship for CS students</title>
-<meta name="description" content="Gym websites with member management, and final-year project mentorship for CS, IT and AI/ML students. Built in Maharashtra."/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Acala — Software studio</title>
+<meta name="description" content="A small software studio. Websites and management systems for business, custom software and AI, and project mentorship for engineering students. Award-winning civic tech."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  color-scheme:dark;
-  --black:#060606;--dark:#0c0c0c;--card:#141414;
-  --border:#222;--border2:#2a2a2a;
-  --gold:#e8a020;--gold2:#f5c04a;
-  --white:#f0ede8;--muted:#8a8578;--muted2:#444;
-  --font-d:'Syne',sans-serif;
-  --font-c:'Barlow Condensed',sans-serif;
-  --font-b:'Barlow',sans-serif;
-  --pad-top:env(safe-area-inset-top,0px);
-  --pad-bot:env(safe-area-inset-bottom,0px);
-  box-sizing:border-box;
-  padding-top:var(--pad-top);
-  padding-bottom:var(--pad-bot);
-}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--pad-top) + 70px);background:#060606}
-body{background:var(--black);color:var(--white);font-family:var(--font-b);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
+  --paper:#FBFAF6;
+  --panel:#F2EEE4;
+  --ink:#16130E;
+  --soft:#5E584D;
+  --faint:#948C7C;
+  --line:#E2DCD0;
+  --clay:#A8481F;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mx:clamp(20px,5vw,72px);
 }
 
-body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  opacity:.4;
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-/* opaque strip behind translucent phone status bar */
-body::after{
-  content:"";position:fixed;inset:0 0 auto;height:var(--pad-top);
-  background:rgba(6,6,6,.92);backdrop-filter:blur(20px);z-index:101;pointer-events:none;
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--gold);outline-offset:3px;
-}
+a{color:inherit}
+::selection{background:var(--clay);color:var(--paper)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
 
-/* ── NAV ── */
-nav{
-  position:fixed;top:var(--pad-top);left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:16px 48px;
-  background:rgba(6,6,6,.88);backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--mx)}
+
+/* ── type ── */
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08}
+.eyebrow{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);font-weight:500;margin-bottom:22px;
+  display:flex;align-items:center;gap:12px;
 }
-.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.logo svg{width:52px;height:26px}
-.logo-text{display:flex;flex-direction:column;gap:1px}
-.logo-name{font-family:var(--font-d);font-size:16px;color:var(--white);letter-spacing:-.3px;line-height:1;font-weight:800}
-.logo-name span{color:var(--gold)}
-.logo-tag{font-size:9px;letter-spacing:2.4px;color:var(--muted)}
-.nav-links{display:flex;gap:30px;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.3px;transition:color .2s}
-.nav-links a:hover{color:var(--white)}
-.nav-right{display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--clay);flex-shrink:0}
+.lede{font-size:clamp(18px,2.1vw,21px);line-height:1.6;color:var(--soft);max-width:60ch}
+
+/* ── nav ── */
+header{
+  position:sticky;top:0;z-index:60;background:rgba(251,250,246,.93);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand{display:flex;align-items:baseline;gap:9px;text-decoration:none;flex-shrink:0}
+.brand-mark{font-family:var(--serif);font-size:28px;letter-spacing:-.02em}
+.brand-mark span{color:var(--clay)}
+.brand-sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:500}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{font-size:15px;color:var(--soft);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
 .nav-cta{
-  background:var(--gold);color:#000;
-  padding:10px 22px;font-size:13px;font-weight:600;
-  text-decoration:none;border:none;cursor:pointer;
-  transition:background .2s;font-family:var(--font-b);
-  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  font-size:15px;font-weight:500;text-decoration:none;
+  background:var(--ink);color:var(--paper);padding:11px 22px;border-radius:2px;
+  transition:background .18s;white-space:nowrap;
 }
-.nav-cta:hover{background:var(--gold2)}
-.nav-admin-btn{background:transparent;border:1px solid var(--border2);color:var(--muted);padding:9px 14px;font-size:12px;cursor:pointer;transition:all .2s;font-family:var(--font-b)}
-.nav-admin-btn:hover{border-color:var(--muted);color:var(--white)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
-.hamburger span{width:22px;height:2px;background:var(--white);display:block}
+.nav-cta:hover{background:var(--clay)}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.burger span{display:block;width:22px;height:1.5px;background:var(--ink)}
 
-/* ── HERO ── */
-.hero{
-  min-height:92vh;position:relative;
-  display:flex;flex-direction:column;justify-content:center;
-  padding:150px 48px 70px;overflow:hidden;
+/* ── hero ── */
+.hero{padding:clamp(72px,11vw,132px) 0 clamp(56px,7vw,84px)}
+.hero h1{font-size:clamp(44px,7.4vw,86px);max-width:17ch;margin-bottom:30px}
+.hero h1 em{font-style:italic;color:var(--clay)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:16px;font-weight:500;text-decoration:none;
+  padding:14px 28px;border-radius:2px;transition:all .18s;
 }
-.hero-grid-bg{
-  position:absolute;inset:0;
-  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
-  background-size:60px 60px;opacity:.25;
-  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 20%,transparent 100%);
-  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 20%,transparent 100%);
-}
-.hero-glow{
-  position:absolute;top:-220px;left:-180px;width:700px;height:700px;border-radius:50%;
-  background:radial-gradient(circle,rgba(232,160,32,.09) 0%,transparent 70%);pointer-events:none;
-}
-.hero-inner{position:relative;z-index:2;max-width:860px}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  border:1px solid var(--border2);padding:7px 15px;margin-bottom:30px;width:fit-content;
-  opacity:0;animation:up .5s .1s forwards;
-}
-.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.hero-eyebrow span{font-size:12px;letter-spacing:.6px;color:var(--gold)}
-.hero-title{
-  font-family:var(--font-c);font-size:clamp(50px,8.4vw,120px);font-weight:800;
-  line-height:.92;letter-spacing:-1px;color:var(--white);margin-bottom:22px;
-  opacity:0;animation:up .5s .25s forwards;
-}
-.hero-title em{font-style:normal;color:var(--gold)}
-.hero-body{
-  font-size:17px;line-height:1.75;color:var(--muted);max-width:60ch;margin-bottom:38px;
-  opacity:0;animation:up .5s .45s forwards;
-}
-.hero-body strong{color:var(--white);font-weight:500}
-.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;opacity:0;animation:up .5s .6s forwards}
-.btn-gold{
-  background:var(--gold);color:#000;padding:16px 34px;font-size:14px;font-weight:600;
-  text-decoration:none;display:inline-flex;align-items:center;gap:10px;
-  transition:background .2s,transform .15s;
-  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
-}
-.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
-.btn-gold svg{width:18px;height:18px;fill:#000}
-.btn-ghost{
-  color:var(--white);border:1px solid var(--border2);padding:15px 32px;font-size:14px;
-  text-decoration:none;display:inline-block;transition:all .2s;
-}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
-.hero-price-badge{position:absolute;right:48px;top:52%;transform:translateY(-50%);text-align:center;z-index:2;opacity:0;animation:up .6s .85s forwards}
-.price-circle{
-  width:184px;height:184px;border-radius:50%;border:1px solid var(--border2);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:var(--card);position:relative;
-}
-.price-circle::before{
-  content:'';position:absolute;inset:-1px;border-radius:50%;
-  background:conic-gradient(var(--gold) 0deg 72deg,transparent 72deg);
-  z-index:-1;animation:spin 9s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.price-circle::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--card);z-index:-1}
-.price-num{font-family:var(--font-d);font-size:50px;color:var(--gold);line-height:1;font-weight:800}
-.price-label{font-size:11px;color:var(--muted);margin-top:6px;max-width:110px;line-height:1.4}
-.price-sub{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
-@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:var(--clay)}
+.btn-line{border:1px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
 
-/* ── TICKER ── */
-.ticker{background:var(--gold);padding:13px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2}
-.ticker-inner{display:inline-flex;animation:ticker 26s linear infinite}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-item{font-family:var(--font-c);font-size:17px;font-weight:700;letter-spacing:1.4px;color:#000;padding:0 28px}
-.ticker-dot{color:rgba(0,0,0,.3);margin-left:28px}
+/* ── award ── */
+.award{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.award-in{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:34px 0}
+.award-seal{width:50px;height:50px}
+.award-t{font-family:var(--serif);font-size:23px;line-height:1.25;margin-bottom:5px}
+.award-d{font-size:15px;color:var(--soft);line-height:1.55}
+.award-link{font-size:14.5px;color:var(--clay);text-decoration:none;white-space:nowrap;border-bottom:1px solid currentColor;padding-bottom:1px}
 
-/* ── SECTIONS ── */
-.sec{padding:110px 48px;position:relative;z-index:1}
-.sec-dark{background:var(--dark)}
-.sec-black{background:var(--black)}
-.wrap{max-width:1180px;margin:0 auto}
-.div-marker{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.div-marker-bar{width:30px;height:2px;background:var(--gold)}
-.div-marker span{font-size:13px;color:var(--gold);letter-spacing:.5px}
-.s-title{font-family:var(--font-c);font-size:clamp(36px,5.2vw,66px);font-weight:800;line-height:.98;letter-spacing:-1px;margin-bottom:20px}
-.s-body{font-size:16px;line-height:1.8;color:var(--muted);max-width:56ch}
+/* ── sections ── */
+section{padding:clamp(64px,8.5vw,112px) 0}
+.sec-head{max-width:660px;margin-bottom:clamp(40px,5vw,60px)}
+.sec-head h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:18px}
 
-/* ── SPLIT HEADER ── */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end;margin-bottom:60px}
-
-/* ── FEATURE GRID ── */
-.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.feat-card{background:var(--card);padding:34px 28px;border:1px solid var(--border);transition:border-color .25s,background .25s;position:relative;overflow:hidden}
-.feat-card:hover{border-color:var(--gold);background:#0f0c00}
-.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
-.feat-card:hover::before{transform:scaleX(1)}
-.feat-icon{width:38px;height:38px;margin-bottom:18px;color:var(--gold)}
-.feat-title{font-size:18px;font-weight:700;color:var(--white);margin-bottom:9px;font-family:var(--font-d)}
-.feat-body{font-size:14px;color:var(--muted);line-height:1.7}
-
-/* ── PAIN LIST ── */
-.pain-list{display:flex;flex-direction:column}
-.pain-item{display:flex;align-items:flex-start;gap:20px;padding:22px 0;border-bottom:1px solid var(--border)}
-.pain-item:last-child{border-bottom:none}
-.pain-mark{width:9px;height:9px;flex-shrink:0;margin-top:7px;background:var(--gold);transform:rotate(45deg)}
-.pain-title{font-size:16px;font-weight:500;color:var(--white);margin-bottom:5px}
-.pain-sub{font-size:14px;color:var(--muted);line-height:1.65}
-
-/* ── CATALOGUE BAND ── */
-.catalogue-band{
-  margin-top:56px;background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--gold);
-  padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;
+/* ── work ── */
+.work-list{border-top:1px solid var(--line)}
+.work{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;
+  gap:28px;align-items:start;
+  padding:34px 0;border-bottom:1px solid var(--line);
+  text-decoration:none;transition:background .2s;
 }
-.catalogue-band>div:first-child{display:flex;align-items:center;gap:26px}
-.cb-num{font-family:var(--font-c);font-size:68px;font-weight:800;color:var(--gold);line-height:.85}
-.cb-title{font-family:var(--font-d);font-size:21px;font-weight:700;color:var(--white);margin-bottom:6px}
-.cb-sub{font-size:14.5px;color:var(--muted);line-height:1.65;max-width:52ch}
+.work:hover{background:var(--panel)}
+.work:hover .work-name{color:var(--clay)}
+.work-l{display:flex;flex-direction:column;gap:7px}
+.work-name{font-family:var(--serif);font-size:28px;line-height:1.15;transition:color .18s}
+.work-tag{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:500}
+.work-d{font-size:15.5px;color:var(--soft);line-height:1.6}
+.work-go{font-size:14px;color:var(--faint);white-space:nowrap;display:flex;align-items:center;gap:7px;padding-top:4px}
+.work:hover .work-go{color:var(--clay)}
 
-/* ── WORK CARDS ── */
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.work-card{
-  background:var(--card);border:1px solid var(--border);padding:34px 28px;
-  display:flex;flex-direction:column;gap:7px;text-decoration:none;
-  transition:border-color .25s,background .25s;position:relative;overflow:hidden;
+/* ── services ── */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{background:var(--paper);padding:38px 34px;display:flex;flex-direction:column;gap:12px}
+.svc-n{font-size:12px;letter-spacing:.12em;color:var(--clay);font-weight:500}
+.svc h3{font-size:25px}
+.svc p{font-size:15.5px;color:var(--soft);line-height:1.65}
+.svc ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:7px}
+.svc li{font-size:14.5px;color:var(--soft);padding-left:17px;position:relative}
+.svc li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--clay);border-radius:50%}
+
+/* ── students ── */
+.students{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,5vw,76px);align-items:start}
+.stu-note{
+  background:var(--paper);border:1px solid var(--line);border-left:2px solid var(--clay);
+  padding:26px 28px;margin-top:28px;
 }
-.work-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
-.work-card:hover{border-color:var(--gold);background:#0f0c00}
-.work-card:hover::before{transform:scaleX(1)}
-.work-name{font-family:var(--font-d);font-size:23px;font-weight:700;color:var(--white)}
-.work-url{font-size:13.5px;color:var(--muted)}
-.work-go{font-size:13.5px;color:var(--gold);margin-top:14px}
+.stu-note p{font-size:15.5px;color:var(--soft);line-height:1.7}
+.stu-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
+.stu-item{background:var(--paper);padding:22px 26px;display:flex;gap:20px;align-items:baseline}
+.stu-item b{font-family:var(--serif);font-size:19px;font-weight:400;min-width:124px;flex-shrink:0}
+.stu-item span{font-size:15px;color:var(--soft);line-height:1.6}
 
-/* ── DOMAIN CHIPS ── */
-.domains{display:flex;flex-wrap:wrap;gap:2px;margin-top:40px}
-.domain-chip{
-  background:var(--card);border:1px solid var(--border);padding:16px 22px;
-  font-size:14px;color:var(--muted);transition:all .2s;flex:1 1 auto;text-align:center;min-width:150px;
-}
-.domain-chip:hover{border-color:var(--gold);color:var(--white)}
-.domain-chip b{display:block;color:var(--white);font-weight:600;font-size:15px;margin-bottom:3px;font-family:var(--font-b)}
+/* ── workshops ── */
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ws{border:1px solid var(--line);padding:30px 26px;display:flex;flex-direction:column;gap:11px;transition:border-color .2s}
+.ws:hover{border-color:var(--ink)}
+.ws-meta{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:500}
+.ws h3{font-size:22px;line-height:1.2}
+.ws p{font-size:15px;color:var(--soft);line-height:1.6;flex:1}
+.ws-foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ws-for{font-size:13.5px;color:var(--faint)}
+.ws-ask{font-size:14.5px;color:var(--clay);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 
-/* ── MENTOR PRINCIPLE BOX ── */
-.principle{
-  margin-top:48px;border:1px solid var(--border2);border-left:3px solid var(--gold);
-  background:var(--card);padding:30px 32px;max-width:720px;
-}
-.principle h4{font-family:var(--font-d);font-size:19px;color:var(--white);margin-bottom:10px;font-weight:700}
-.principle p{font-size:15px;color:var(--muted);line-height:1.75}
+/* ── process ── */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.proc-step{background:var(--paper);padding:30px 26px}
+.proc-num{font-family:var(--serif);font-size:38px;color:var(--clay);line-height:1;margin-bottom:14px}
+.proc-step h3{font-size:19px;margin-bottom:8px}
+.proc-step p{font-size:14.5px;color:var(--soft);line-height:1.6}
 
-/* ── STEPS ── */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:56px}
-.steps::before{content:'';position:absolute;top:36px;left:12%;right:12%;height:1px;background:linear-gradient(to right,transparent,var(--border2) 18%,var(--border2) 82%,transparent)}
-.step{text-align:center;padding:0 18px;position:relative}
-.step-num{
-  width:72px;height:72px;border-radius:50%;border:1px solid var(--border2);
-  display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
-  background:var(--card);font-family:var(--font-d);font-size:24px;color:var(--gold);position:relative;z-index:1;font-weight:800;
-}
-.step-title{font-size:16px;font-weight:600;color:var(--white);margin-bottom:7px}
-.step-body{font-size:13.5px;color:var(--muted);line-height:1.65}
+/* ── contact ── */
+.contact{background:var(--ink);color:var(--paper)}
+.contact .eyebrow{color:rgba(251,250,246,.5)}
+.contact h2{font-size:clamp(34px,5.2vw,58px);max-width:15ch;margin-bottom:22px}
+.contact p{color:rgba(251,250,246,.72);font-size:18px;max-width:52ch;line-height:1.65}
+.contact-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn-paper{background:var(--paper);color:var(--ink)}
+.btn-paper:hover{background:var(--clay);color:var(--paper)}
+.btn-ghost-d{border:1px solid rgba(251,250,246,.26);color:var(--paper)}
+.btn-ghost-d:hover{border-color:var(--paper)}
+.contact-meta{display:flex;gap:40px;flex-wrap:wrap;margin-top:52px;padding-top:30px;border-top:1px solid rgba(251,250,246,.15)}
+.cm-item{display:flex;flex-direction:column;gap:4px}
+.cm-item span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(251,250,246,.45);font-weight:500}
+.cm-item a,.cm-item b{font-size:17px;color:var(--paper);text-decoration:none;font-weight:400}
+.cm-item a:hover{color:var(--clay)}
 
-/* ── PRICING PHILOSOPHY ── */
-.price-philosophy{background:var(--black);padding:110px 48px}
-.pp-inner{max-width:900px;margin:0 auto;text-align:center}
-.pp-big{font-family:var(--font-c);font-size:clamp(70px,16vw,180px);font-weight:800;color:var(--gold);line-height:.85;letter-spacing:-4px;margin-bottom:10px}
-.pp-caption{font-size:18px;color:var(--white);margin-bottom:26px}
-.pp-body{font-size:16px;color:var(--muted);line-height:1.85;max-width:60ch;margin:0 auto 38px}
-.pp-points{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:50px;text-align:left}
-.pp-point{background:var(--card);border:1px solid var(--border);padding:28px 24px}
-.pp-point h5{font-family:var(--font-d);font-size:16px;color:var(--gold);margin-bottom:8px;font-weight:700}
-.pp-point p{font-size:14px;color:var(--muted);line-height:1.7}
+/* ── footer ── */
+footer{padding:34px 0;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot p{font-size:14px;color:var(--faint)}
 
-/* ── FINAL CTA ── */
-.cta-final{background:var(--gold);padding:100px 48px;text-align:center;position:relative;overflow:hidden}
-.cta-final::before{
-  content:'FITTECH';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:var(--font-c);font-size:clamp(120px,24vw,240px);font-weight:800;
-  color:rgba(0,0,0,.06);letter-spacing:-5px;white-space:nowrap;pointer-events:none;
-}
-.cta-final h2{font-family:var(--font-c);font-size:clamp(38px,6.6vw,86px);font-weight:800;color:#000;line-height:.96;margin-bottom:16px;letter-spacing:-2px;position:relative}
-.cta-final p{font-size:17px;color:rgba(0,0,0,.65);margin-bottom:38px;position:relative;max-width:50ch;margin-left:auto;margin-right:auto;line-height:1.6}
-.cta-wa{
-  display:inline-flex;align-items:center;gap:12px;background:#000;color:var(--white);
-  padding:18px 40px;font-size:15px;font-weight:600;text-decoration:none;
-  transition:background .2s;position:relative;
-  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
-}
-.cta-wa:hover{background:#141414}
-.cta-wa svg{width:20px;height:20px;fill:var(--gold)}
-.cta-number{margin-top:20px;font-size:15px;color:rgba(0,0,0,.6);position:relative}
-.cta-number b{color:#000;font-weight:600}
-
-/* ── FOOTER ── */
-footer{background:var(--dark);padding:46px 48px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
-.footer-logo{display:flex;align-items:center;gap:10px}
-.footer-logo svg{width:44px;height:22px}
-.footer-logo-name{font-family:var(--font-d);font-size:14px;color:var(--white);font-weight:800}
-.footer-logo-name span{color:var(--gold)}
-.footer-copy{font-size:12px;color:var(--muted);text-align:center}
-.footer-links{display:flex;gap:22px;justify-content:flex-end;flex-wrap:wrap}
-.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s}
-.footer-links a:hover{color:var(--gold)}
-
-/* ── MOBILE MENU ── */
-.mobile-menu{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.98);flex-direction:column;align-items:center;justify-content:center;padding-top:var(--pad-top)}
-.mobile-menu.open{display:flex}
-.mobile-menu-close{position:absolute;top:calc(var(--pad-top) + 16px);right:22px;background:none;border:none;color:var(--muted);font-size:30px;cursor:pointer;line-height:1}
-.mobile-menu a{font-family:var(--font-c);font-size:38px;font-weight:700;color:var(--muted);text-decoration:none;padding:11px 30px;transition:color .2s;display:block;text-align:center}
-.mobile-menu a:hover{color:var(--gold)}
-
-/* ── RESPONSIVE ── */
-@media(max-width:980px){
-  nav{padding:13px 20px}
+/* ── responsive ── */
+@media(max-width:900px){
   .nav-links{display:none}
-  .nav-cta{display:none}
-  .hamburger{display:flex}
-  .hero{padding:130px 20px 60px;min-height:auto}
-  .hero-price-badge{position:static;transform:none;margin-top:46px;display:flex;flex-direction:column;align-items:flex-start}
-  .price-circle{width:150px;height:150px}
-  .price-num{font-size:40px}
-  .price-sub{text-align:left}
-  .sec,.price-philosophy{padding:70px 20px}
-  .split{grid-template-columns:1fr;gap:38px}
-  .features-grid,.pp-points,.work-grid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr;gap:34px}
-  .steps::before{display:none}
-  footer{grid-template-columns:1fr;text-align:center;padding:40px 20px}
-  .footer-links{justify-content:center}
-  .cta-final{padding:70px 20px}
+  .burger{display:flex}
+  .award-in{grid-template-columns:1fr;gap:18px;padding:28px 0}
+  .award-seal{width:44px;height:44px}
+  .work{grid-template-columns:1fr;gap:12px;padding:28px 0}
+  .work-go{padding-top:2px}
+  .svc-grid,.proc{grid-template-columns:1fr}
+  .stu-grid{grid-template-columns:1fr;gap:36px}
+  .ws-grid{grid-template-columns:1fr}
+  .contact-meta{gap:26px}
 }
-@media(max-width:520px){
-  .domain-chip{min-width:100%}
-}
+
+/* ── mobile menu ── */
+.sheet{display:none;position:fixed;inset:0;z-index:90;background:var(--paper);padding:var(--mx);flex-direction:column}
+.sheet.open{display:flex}
+.sheet-top{display:flex;justify-content:flex-end;margin-bottom:40px}
+.sheet-x{background:none;border:none;font-size:28px;cursor:pointer;color:var(--soft);line-height:1}
+.sheet a{font-family:var(--serif);font-size:38px;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet a:last-of-type{color:var(--clay)}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a class="logo" href="#home" style="text-decoration:none">
-    <svg viewBox="0 0 52 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="0" y="2" width="3" height="22" rx="1.5" fill="#e8a020"/>
-      <rect x="49" y="2" width="3" height="22" rx="1.5" fill="#e8a020"/>
-      <polyline points="4,13 9,13 13,4 17,22 21,8 25,18 29,13 48,13" fill="none" stroke="#e8a020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <span class="logo-text">
-      <span class="logo-name">Fit<span>Tech</span></span>
-      <span class="logo-tag">Services</span>
-    </span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#gym">Gym software</a></li>
-    <li><a href="#work">Our work</a></li>
-    <li><a href="#students">Student lab</a></li>
-    <li><a href="./projects.html">Project topics</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="https://wa.me/917083328631" class="nav-cta" target="_blank" rel="noopener">Talk to us</a>
-    <button class="nav-admin-btn" onclick="openFTLogin()">Admin</button>
-    <button class="hamburger" onclick="openMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
+<header>
+  <nav class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">Aca<span>la</span></span>
+      <span class="brand-sub">Studio</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#students">Students</a></li>
+      <li><a href="#workshops">Workshops</a></li>
+    </ul>
+    <a class="nav-cta" href="https://wa.me/917083328631" target="_blank" rel="noopener">Start a project</a>
+    <button class="burger" onclick="document.getElementById('sheet').classList.add('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
 
-<div class="mobile-menu" id="mob-menu">
-  <button class="mobile-menu-close" onclick="closeMenu()" aria-label="Close menu">&#10005;</button>
-  <a href="#gym" onclick="closeMenu()">Gym software</a>
-  <a href="#work" onclick="closeMenu()">Our work</a>
-  <a href="#students" onclick="closeMenu()">Student lab</a>
-  <a href="./projects.html">Project topics</a>
-  <a href="#pricing" onclick="closeMenu()">Pricing</a>
-  <a href="#how" onclick="closeMenu()">How it works</a>
-  <a href="https://wa.me/917083328631" onclick="closeMenu()" style="color:var(--gold)">Talk to us</a>
+<div class="sheet" id="sheet">
+  <div class="sheet-top"><button class="sheet-x" onclick="document.getElementById('sheet').classList.remove('open')" aria-label="Close">&#10005;</button></div>
+  <a href="#work" onclick="document.getElementById('sheet').classList.remove('open')">Work</a>
+  <a href="#services" onclick="document.getElementById('sheet').classList.remove('open')">Services</a>
+  <a href="#students" onclick="document.getElementById('sheet').classList.remove('open')">Students</a>
+  <a href="#workshops" onclick="document.getElementById('sheet').classList.remove('open')">Workshops</a>
+  <a href="https://wa.me/917083328631" target="_blank" rel="noopener">Start a project &#8594;</a>
 </div>
 
 <!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-grid-bg"></div>
-  <div class="hero-glow"></div>
-
-  <div class="hero-inner">
-    <div class="hero-eyebrow">
-      <span class="hero-eyebrow-dot"></span>
-      <span>Built in Maharashtra, for Maharashtra</span>
-    </div>
-
-    <h1 class="hero-title">SOFTWARE THAT<br>LOCAL BUSINESS<br>CAN <em>ACTUALLY</em><br>AFFORD.</h1>
-
-    <p class="hero-body">
-      We do two things. We build <strong>gym websites with member management</strong> that stop you losing renewals. And we run a <strong>mentorship lab for CS, IT and AI/ML students</strong> building their final-year projects.
-      Both priced at a fraction of what agencies and city institutes charge, because we keep overhead at zero.
-    </p>
-
-    <div class="hero-actions">
-      <a href="https://wa.me/917083328631" class="btn-gold" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-        Message us on WhatsApp
-      </a>
-      <a href="#gym" class="btn-ghost">See what we build</a>
-    </div>
-  </div>
-
-  <div class="hero-price-badge">
-    <div class="price-circle">
-      <span class="price-num">20%</span>
-      <span class="price-label">of what agencies quote</span>
-    </div>
-    <p class="price-sub">Every quote given<br>directly on WhatsApp.</p>
-  </div>
-</section>
-
-<!-- TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-inner">
-    <span class="ticker-item">Gym website &amp; member CRM <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Expiry &amp; renewal reminders <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Final-year project mentorship <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">AI/ML &#183; Web &#183; Data &#183; IoT <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Resume &amp; portfolio builds <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Hosting handled for you <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Gym website &amp; member CRM <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Expiry &amp; renewal reminders <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Final-year project mentorship <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">AI/ML &#183; Web &#183; Data &#183; IoT <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Resume &amp; portfolio builds <span class="ticker-dot">&#9670;</span></span>
-    <span class="ticker-item">Hosting handled for you <span class="ticker-dot">&#9670;</span></span>
+<div class="hero wrap" id="top">
+  <p class="eyebrow">Software studio</p>
+  <h1>We build the software small businesses <em>actually use.</em></h1>
+  <p class="lede">
+    Websites, member systems and internal tools for businesses that still run on a register &#8212;
+    plus project mentorship for engineering students. Small studio, direct contact, no account managers.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-solid" href="#work">See the work</a>
+    <a class="btn btn-line" href="https://wa.me/917083328631" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
   </div>
 </div>
 
-<!-- ══ DIVISION ONE: GYM ══ -->
-<section class="sec sec-dark" id="gym">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <div class="div-marker"><span class="div-marker-bar"></span><span>Division one &#183; Gym software</span></div>
-        <h2 class="s-title">Your gym is good.<br>Your paperwork<br>is costing you.</h2>
-      </div>
-      <p class="s-body">Members expire without you noticing. Payments live in a register. New people search online and never find you. One website plus one member system fixes all three, and you run it from your phone.</p>
-    </div>
-
-    <div class="split" style="margin-bottom:56px">
-      <div class="pain-list">
-        <div class="pain-item">
-          <span class="pain-mark"></span>
-          <div>
-            <div class="pain-title">People search, you don't appear</div>
-            <div class="pain-sub">Someone looks up a gym in your area and walks into whoever shows up first. Without a site, that is never you.</div>
-          </div>
-        </div>
-        <div class="pain-item">
-          <span class="pain-mark"></span>
-          <div>
-            <div class="pain-title">You learn about an expiry too late</div>
-            <div class="pain-sub">By the time you notice a member stopped paying, they have already decided to leave. A reminder three days early keeps them.</div>
-          </div>
-        </div>
-        <div class="pain-item">
-          <span class="pain-mark"></span>
-          <div>
-            <div class="pain-title">The register loses what the register holds</div>
-            <div class="pain-sub">Who paid, which plan, when it ends. One spilled chai and a year of records is gone.</div>
-          </div>
-        </div>
-        <div class="pain-item">
-          <span class="pain-mark"></span>
-          <div>
-            <div class="pain-title">Agency quotes are built for corporates</div>
-            <div class="pain-sub">City agencies quote a gym the way they quote a company, then take two months. We know what a gym actually needs and skip the rest.</div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="principle" style="margin-top:0">
-          <h4>You get both, not one or the other</h4>
-          <p>Every gym we work with gets the public website and the member management system together. The website brings people in. The system keeps them paying. Separating them never made sense to us.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="features-grid">
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="3"/><path d="M14 32l-2 4M26 32l2 4M10 36h20M4 24h32"/></svg>
-        <h3 class="feat-title">The public website</h3>
-        <p class="feat-body">Mobile first and fast. Your equipment, your plans, your timings, your location on the map, and a WhatsApp button people actually press. Hosting handled on our side.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="14" r="6"/><path d="M4 34c0-6.6 5.4-12 12-12M28 22v12M22 28h12"/></svg>
-        <h3 class="feat-title">Member management</h3>
-        <p class="feat-body">Add members, set their plan, record payments, mark them active or inactive. Opens in the browser on your phone or laptop. Nothing to install.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M20 12v8l6 4M8 8l4 4"/></svg>
-        <h3 class="feat-title">Renewal reminders</h3>
-        <p class="feat-body">The dashboard shows who expires in the next few days. One tap sends them a WhatsApp message. This is the feature that pays for the whole thing.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="8" width="28" height="24" rx="3"/><path d="M14 8v24M6 16h28M6 24h8"/></svg>
-        <h3 class="feat-title">Payment history</h3>
-        <p class="feat-body">Every payment stored against the member. Who paid, how much, which plan, which month. Your monthly collection total on one screen.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 4C11.2 4 4 11.2 4 20s7.2 16 16 16 16-7.2 16-16S28.8 4 20 4z"/><path d="M12 20l6 6 10-12"/></svg>
-        <h3 class="feat-title">Plans split the way you think</h3>
-        <p class="feat-body">Cardio and non-cardio counted separately, because that is how you price and how you staff. Filter the member list by plan in one tap.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10" width="22" height="20" rx="3"/><path d="M26 16l10-6v20l-10-6"/></svg>
-        <h3 class="feat-title">We stay on call</h3>
-        <p class="feat-body">Plan prices change, timings change, you want a photo swapped. Message us and it is done. You never touch code.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ LIVE WORK ══ -->
-<section class="sec sec-black" id="work">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <div class="div-marker"><span class="div-marker-bar"></span><span>Live work</span></div>
-        <h2 class="s-title">Gyms running<br>on our software<br>right now.</h2>
-      </div>
-      <p class="s-body">Open any of them. Same build, three different gyms, each with their own plans, photos and member system behind the login. This is what yours will look like.</p>
-    </div>
-    <div class="work-grid">
-      <a class="work-card" href="https://sdfitness.vercel.app/" target="_blank" rel="noopener">
-        <span class="work-name">SD Fitness</span>
-        <span class="work-url">sdfitness.vercel.app</span>
-        <span class="work-go">Open the live site</span>
-      </a>
-      <a class="work-card" href="https://pragya-fitness.vercel.app/" target="_blank" rel="noopener">
-        <span class="work-name">Pragya Fitness</span>
-        <span class="work-url">pragya-fitness.vercel.app</span>
-        <span class="work-go">Open the live site</span>
-      </a>
-      <a class="work-card" href="https://prime-fitness-den.vercel.app/" target="_blank" rel="noopener">
-        <span class="work-name">Prime Fitness Den</span>
-        <span class="work-url">prime-fitness-den.vercel.app</span>
-        <span class="work-go">Open the live site</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ DIVISION TWO: STUDENTS ══ -->
-<section class="sec sec-dark" id="students">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <div class="div-marker"><span class="div-marker-bar"></span><span>Division two &#183; Student lab</span></div>
-        <h2 class="s-title">Build your final<br>year project.<br>With someone<br>who has shipped.</h2>
-      </div>
-      <p class="s-body">For CS, IT and AI/ML students who want to come out of final year with a project they can defend in a viva, explain in an interview, and put on a portfolio. You write the code. We make sure it works, and that you understand it.</p>
-    </div>
-
-    <div class="principle">
-      <h4>How this works, clearly</h4>
-      <p>We are a mentorship lab, not a project shop. We help you choose a topic, design the architecture, review your code, unblock you when you are stuck, and prepare you for the viva. We do not hand over finished projects for you to submit as your own, and we will say no if that is what you are after. The students who get the most out of this are the ones who want to actually learn it.</p>
-    </div>
-
-    <div class="features-grid" style="margin-top:50px">
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6l14 7-14 7-14-7 14-7z"/><path d="M10 17v8c0 2 4.5 5 10 5s10-3 10-5v-8"/></svg>
-        <h3 class="feat-title">Topic selection</h3>
-        <p class="feat-body">A topic that is genuinely doable in your timeline, matches your syllabus requirements, and is interesting enough that a viva panel engages with it instead of nodding through.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="7" width="30" height="22" rx="3"/><path d="M14 20l-4-4 4-4M26 12l4 4-4 4M22 10l-4 12"/></svg>
-        <h3 class="feat-title">Architecture &amp; code review</h3>
-        <p class="feat-body">Weekly sessions on your actual repository. Structure, data flow, model choice, where it will break. The feedback a good senior would give you if you had one.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="18" cy="18" r="11"/><path d="M26 26l8 8"/></svg>
-        <h3 class="feat-title">Debugging support</h3>
-        <p class="feat-body">Stuck for three days on an error nobody around you can read? Send it across. We find it with you and explain why it happened, so the next one takes an hour.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="4" width="24" height="32" rx="3"/><path d="M14 13h12M14 20h12M14 27h7"/></svg>
-        <h3 class="feat-title">Report &amp; documentation coaching</h3>
-        <p class="feat-body">How to structure the report, what each chapter needs, how to present results and diagrams properly. We teach you the format and review your drafts. You write it.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 5v10M20 25v10M8 20h10M26 20h6"/><circle cx="20" cy="20" r="5"/></svg>
-        <h3 class="feat-title">Viva &amp; demo preparation</h3>
-        <p class="feat-body">A mock viva where we ask what the panel will ask. Most projects lose marks not on the build but on the student freezing when questioned about it.</p>
-      </div>
-      <div class="feat-card">
-        <svg class="feat-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="9" width="28" height="22" rx="3"/><path d="M6 17h28M12 24h8"/></svg>
-        <h3 class="feat-title">Resume &amp; portfolio</h3>
-        <p class="feat-body">A resume that gets past screening, a GitHub that is readable, and a portfolio site that shows your work. Built properly once, used for every application you make.</p>
-      </div>
-    </div>
-
-    <div class="catalogue-band">
-      <div>
-        <div class="cb-num">30</div>
-        <div>
-          <div class="cb-title">Project topics, ready to pick from</div>
-          <div class="cb-sub">Each one scoped for a single semester, with the technique behind it and why it scores in a viva.</div>
-        </div>
-      </div>
-      <a href="./projects.html" class="btn-gold">Browse the topics</a>
-    </div>
-
-    <h3 style="font-family:var(--font-d);font-size:20px;margin-top:70px;margin-bottom:6px;color:var(--white);font-weight:700">Domains we mentor in</h3>
-    <p style="font-size:15px;color:var(--muted)">Computer-side only. We stay in what we actually know.</p>
-    <div class="domains">
-      <div class="domain-chip"><b>AI &amp; Machine Learning</b>models, training, evaluation</div>
-      <div class="domain-chip"><b>Data Science</b>analysis, pipelines, dashboards</div>
-      <div class="domain-chip"><b>Web Development</b>full stack, APIs, deployment</div>
-      <div class="domain-chip"><b>Computer Vision</b>detection, recognition, OCR</div>
-      <div class="domain-chip"><b>NLP &amp; LLM apps</b>chatbots, search, summarisation</div>
-      <div class="domain-chip"><b>IoT &amp; Embedded</b>sensors, dashboards, alerts</div>
-      <div class="domain-chip"><b>Cloud &amp; DevOps</b>hosting, CI, containers</div>
-      <div class="domain-chip"><b>Cybersecurity</b>auth, testing, secure design</div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ PRICING PHILOSOPHY ══ -->
-<section class="price-philosophy sec-black" id="pricing">
-  <div class="pp-inner">
-    <div class="div-marker" style="justify-content:center"><span class="div-marker-bar"></span><span>Pricing</span></div>
-    <div class="pp-big">20%</div>
-    <p class="pp-caption">of what city agencies and institutes quote.</p>
-    <p class="pp-body">We don't publish a rate card, because a four-page gym site and a six-month mentorship are not the same job and pretending otherwise just wastes your time. Tell us what you need on WhatsApp and you get a fixed number back the same day, before any work starts. No deposit to find out the price, no hourly meter, no revision invoices.</p>
-    <a href="https://wa.me/917083328631" class="btn-gold" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-      Get your quote
-    </a>
-    <div class="pp-points">
-      <div class="pp-point">
-        <h5>Why we are cheaper</h5>
-        <p>No office, no sales team, no project manager forwarding your messages. You talk to the person building it. That removes most of an agency's cost.</p>
-      </div>
-      <div class="pp-point">
-        <h5>What is fixed</h5>
-        <p>The number you are quoted is the number you pay. Changes during the build are included. Anything genuinely new gets quoted separately, before it is done.</p>
-      </div>
-      <div class="pp-point">
-        <h5>What continues</h5>
-        <p>Hosting, small edits and support run on a small monthly amount, quoted with your build so you know the full cost upfront.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ HOW IT WORKS ══ -->
-<section class="sec sec-dark" id="how">
-  <div class="wrap">
-    <div style="text-align:center">
-      <div class="div-marker" style="justify-content:center"><span class="div-marker-bar"></span><span>Process</span></div>
-      <h2 class="s-title">Four steps. No meetings.</h2>
-      <p class="s-body" style="margin:0 auto">Same process whether you are a gym owner or a student. Everything runs over WhatsApp.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-title">You message us</div>
-        <div class="step-body">Gym owners send photos, plans and timings. Students send their syllabus requirement and what interests them.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-title">We quote</div>
-        <div class="step-body">A fixed number and a timeline, back the same day. If it is not a fit, we say so instead of selling you something.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-title">We build or mentor</div>
-        <div class="step-body">Gym work comes back as a preview link to review. Student work runs as scheduled sessions on your own repository.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-title">You go live</div>
-        <div class="step-body">Site deployed and the admin panel handed over. Students walk into the viva ready for the questions.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FINAL CTA ══ -->
-<div class="cta-final">
-  <h2>ONE MESSAGE<br>IS ALL IT TAKES.</h2>
-  <p>Ask a question, get a quote, or just check whether we are the right people for what you need. No cost to find out.</p>
-  <a href="https://wa.me/917083328631" class="cta-wa" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-    Chat on WhatsApp
-  </a>
-  <p class="cta-number">or save the number &#8212; <b>70833 28631</b></p>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">
-    <svg viewBox="0 0 52 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="0" y="2" width="3" height="22" rx="1.5" fill="#e8a020"/>
-      <rect x="49" y="2" width="3" height="22" rx="1.5" fill="#e8a020"/>
-      <polyline points="4,13 9,13 13,4 17,22 21,8 25,18 29,13 48,13" fill="none" stroke="#e8a020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- AWARD -->
+<div class="award">
+  <div class="wrap award-in">
+    <svg class="award-seal" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+      <circle cx="28" cy="24" r="17" stroke="#A8481F" stroke-width="1.5"/>
+      <path d="M28 12.5l3.6 7.6 8.1.9-6 5.6 1.6 8.2L28 30.6l-7.3 4.2 1.6-8.2-6-5.6 8.1-.9z" fill="#A8481F"/>
+      <path d="M19.5 39.5L17 53l11-5.6L39 53l-2.5-13.5" stroke="#A8481F" stroke-width="1.5" stroke-linejoin="round"/>
     </svg>
-    <div class="footer-logo-name">Fit<span>Tech</span> Services</div>
+    <div>
+      <p class="award-t">Felicitated by the Chief Minister of Maharashtra</p>
+      <p class="award-d">
+        For <strong>Traffic Buddy</strong> &#8212; a civic-tech system built with the traffic police that lets citizens
+        report violations and road hazards, and routes each report to the right division for action.
+      </p>
+    </div>
+    <a class="award-link" href="#work">See the project &#8594;</a>
   </div>
-  <p class="footer-copy">&#169; 2026 FitTech Services &#183; Maharashtra, India</p>
-  <div class="footer-links">
-    <a href="#gym">Gym software</a>
-    <a href="#work">Our work</a>
-    <a href="#students">Student lab</a>
-    <a href="./projects.html">Project topics</a>
-    <a href="#pricing">Pricing</a>
-    <a href="https://wa.me/917083328631" target="_blank" rel="noopener">Contact</a>
+</div>
+
+<!-- WORK -->
+<section class="wrap" id="work">
+  <div class="sec-head">
+    <p class="eyebrow">Selected work</p>
+    <h2>Things that are live and being used.</h2>
+    <p class="lede">Open any of them. Everything here runs in production with real users &#8212; not mockups.</p>
+  </div>
+
+  <div class="work-list">
+    <a class="work" href="https://acala.fit" target="_blank" rel="noopener">
+      <div class="work-l">
+        <span class="work-tag">Product &#183; In-house</span>
+        <span class="work-name">Acala</span>
+      </div>
+      <p class="work-d">A fitness platform &#8212; member goals and streaks on one side, gym management software on the other. Our own product, currently rolling out.</p>
+      <span class="work-go">acala.fit &#8594;</span>
+    </a>
+
+    <a class="work" href="#contact">
+      <div class="work-l">
+        <span class="work-tag">Civic tech &#183; Award-winning</span>
+        <span class="work-name">Traffic Buddy</span>
+      </div>
+      <p class="work-d">Citizen violation reporting for the traffic police. Reports are captured, classified and routed to the correct division. Felicitated by the Chief Minister of Maharashtra.</p>
+      <span class="work-go">In service &#8594;</span>
+    </a>
+
+    <a class="work" href="https://sdfitness.vercel.app" target="_blank" rel="noopener">
+      <div class="work-l">
+        <span class="work-tag">Website + member system</span>
+        <span class="work-name">SD Fitness</span>
+      </div>
+      <p class="work-d">Public website plus a member and payments system the owner runs from his phone. Expiry alerts and one-tap WhatsApp renewal reminders.</p>
+      <span class="work-go">sdfitness.vercel.app &#8594;</span>
+    </a>
+
+    <a class="work" href="https://pragya-fitness.vercel.app" target="_blank" rel="noopener">
+      <div class="work-l">
+        <span class="work-tag">Website + member system</span>
+        <span class="work-name">Pragya Fitness</span>
+      </div>
+      <p class="work-d">Same system, different gym. Members, plans, payment history and renewal tracking, built around how the owner already works.</p>
+      <span class="work-go">pragya-fitness.vercel.app &#8594;</span>
+    </a>
+
+    <a class="work" href="https://prime-fitness-den.vercel.app" target="_blank" rel="noopener">
+      <div class="work-l">
+        <span class="work-tag">Website</span>
+        <span class="work-name">Prime Fitness Den</span>
+      </div>
+      <p class="work-d">A fast mobile-first site for a new gym &#8212; plans, gallery, trainer profile and a WhatsApp enquiry button that actually gets used.</p>
+      <span class="work-go">prime-fitness-den.vercel.app &#8594;</span>
+    </a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="wrap" id="services">
+  <div class="sec-head">
+    <p class="eyebrow">What we do</p>
+    <h2>Four things, done properly.</h2>
+    <p class="lede">We stay inside what we are genuinely good at. If a job needs something else, we will say so.</p>
+  </div>
+
+  <div class="svc-grid">
+    <div class="svc">
+      <span class="svc-n">01</span>
+      <h3>Websites for business</h3>
+      <p>Fast, mobile-first sites for gyms, clinics, classes, salons and shops. Built so people find you and message you &#8212; not to win design awards.</p>
+      <ul>
+        <li>Mobile-first, loads on a weak connection</li>
+        <li>WhatsApp enquiry built in</li>
+        <li>Hosting and changes handled by us</li>
+      </ul>
+    </div>
+
+    <div class="svc">
+      <span class="svc-n">02</span>
+      <h3>Management systems &amp; CRM</h3>
+      <p>The system behind the business: members or customers, fees, dues, renewals and reminders. Replaces the register, works on a phone.</p>
+      <ul>
+        <li>Member or student records with payment history</li>
+        <li>Expiry alerts and WhatsApp reminders</li>
+        <li>Staff logins with separate permissions</li>
+      </ul>
+    </div>
+
+    <div class="svc">
+      <span class="svc-n">03</span>
+      <h3>Custom software &amp; AI</h3>
+      <p>Internal tools, document automation, data pipelines and LLM-based systems. This is our day job, applied to problems smaller firms usually cannot afford to solve.</p>
+      <ul>
+        <li>Workflow and document automation</li>
+        <li>RAG and LLM integrations</li>
+        <li>Dashboards and reporting</li>
+      </ul>
+    </div>
+
+    <div class="svc">
+      <span class="svc-n">04</span>
+      <h3>Student mentorship</h3>
+      <p>Final-year projects, resumes and portfolios for CS, IT and AI/ML students. We mentor you to build it &#8212; we do not sell finished projects.</p>
+      <ul>
+        <li>Topic selection and architecture</li>
+        <li>Weekly code review on your own repo</li>
+        <li>Report coaching and mock viva</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section class="students" id="students">
+  <div class="wrap">
+    <div class="stu-grid">
+      <div>
+        <p class="eyebrow">For students</p>
+        <h2 style="font-size:clamp(30px,4.2vw,46px);margin-bottom:18px">Build your project. Then defend it.</h2>
+        <p class="lede" style="font-size:17px">
+          Most students lose marks not on the build but on the viva &#8212; standing in front of a panel being asked
+          about code they cannot explain. We work the other way round.
+        </p>
+        <div class="stu-note">
+          <p>
+            <strong>How this works, clearly.</strong> We are a mentorship lab, not a project shop. We help you choose a
+            topic, design it properly, review your code and prepare you for the viva. We do not hand over finished
+            projects for you to submit as your own, and we will say no if that is what you are after.
+          </p>
+        </div>
+        <div class="hero-actions" style="margin-top:28px">
+          <a class="btn btn-solid" href="https://wa.me/917083328631" target="_blank" rel="noopener">Ask about a topic</a>
+        </div>
+      </div>
+
+      <div class="stu-list">
+        <div class="stu-item"><b>Topic</b><span>A project that fits your timeline, your syllabus and your current skill level.</span></div>
+        <div class="stu-item"><b>Architecture</b><span>Designed before you write code, so you are not rebuilding it in March.</span></div>
+        <div class="stu-item"><b>Code review</b><span>Weekly sessions on your own repository. Structure, data flow, where it will break.</span></div>
+        <div class="stu-item"><b>Debugging</b><span>Stuck three days on an error nobody around you can read? Send it across.</span></div>
+        <div class="stu-item"><b>Report</b><span>How to structure it, what each chapter needs, how to present results. You write it.</span></div>
+        <div class="stu-item"><b>Mock viva</b><span>We ask what the panel will ask, before the panel asks it.</span></div>
+        <div class="stu-item"><b>Resume</b><span>A resume that gets past screening and a GitHub a recruiter can actually read.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOPS -->
+<section class="wrap" id="workshops">
+  <div class="sec-head">
+    <p class="eyebrow">Workshops</p>
+    <h2>Taught by someone who ships.</h2>
+    <p class="lede">Run for colleges, departments and small batches. Hands-on, with your own laptop and your own work &#8212; not slides.</p>
+  </div>
+
+  <div class="ws-grid">
+    <div class="ws">
+      <span class="ws-meta">One day &#183; 15&#8211;30 students</span>
+      <h3>Final-year project workshop</h3>
+      <p>Choosing a topic that survives contact with a viva panel, scoping it to one semester, and setting up the repository and architecture on day one.</p>
+      <div class="ws-foot">
+        <span class="ws-for">Colleges &amp; departments</span>
+        <a class="ws-ask" href="https://wa.me/917083328631" target="_blank" rel="noopener">Enquire</a>
+      </div>
+    </div>
+
+    <div class="ws">
+      <span class="ws-meta">Half day &#183; 20&#8211;40 students</span>
+      <h3>Resume &amp; portfolio clinic</h3>
+      <p>What actually gets past screening, how to write a project so it reads as engineering, and building a GitHub profile that stands up to being clicked.</p>
+      <div class="ws-foot">
+        <span class="ws-for">Final-year batches</span>
+        <a class="ws-ask" href="https://wa.me/917083328631" target="_blank" rel="noopener">Enquire</a>
+      </div>
+    </div>
+
+    <div class="ws">
+      <span class="ws-meta">One day &#183; teams of 8&#8211;25</span>
+      <h3>AI for your business</h3>
+      <p>Practical automation for teams who are being asked what their AI plan is. Built around your own documents and workflows, not a generic demo.</p>
+      <div class="ws-foot">
+        <span class="ws-for">Companies &amp; institutes</span>
+        <a class="ws-ask" href="https://wa.me/917083328631" target="_blank" rel="noopener">Enquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">How we work</p>
+    <h2>Four steps. No meetings you did not ask for.</h2>
+  </div>
+  <div class="proc">
+    <div class="proc-step">
+      <div class="proc-num">1</div>
+      <h3>You message us</h3>
+      <p>WhatsApp or a call. Tell us what the problem is &#8212; not what you think the solution should be.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">2</div>
+      <h3>We quote</h3>
+      <p>A fixed number and a timeline, usually the same day. If it is not a fit, we say so instead of selling you something.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">3</div>
+      <h3>We build</h3>
+      <p>You get a preview link to review as it comes together, not a surprise at the end.</p>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">4</div>
+      <h3>You go live</h3>
+      <p>Deployed, handed over, and we stay reachable. Changes later are a message, not a ticket.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Tell us what you are trying to fix.</h2>
+    <p>
+      A website, a system to replace a register, a project you are stuck on, or a workshop for your department.
+      One message is enough to find out whether we are the right people &#8212; it costs nothing either way.
+    </p>
+    <div class="contact-actions">
+      <a class="btn btn-paper" href="https://wa.me/917083328631" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn btn-ghost-d" href="tel:+917083328631">Call 70833 28631</a>
+    </div>
+    <div class="contact-meta">
+      <div class="cm-item"><span>WhatsApp</span><a href="https://wa.me/917083328631" target="_blank" rel="noopener">+91 70833 28631</a></div>
+      <div class="cm-item"><span>Reply time</span><b>Same day, most days</b></div>
+      <div class="cm-item"><span>Our product</span><a href="https://acala.fit" target="_blank" rel="noopener">acala.fit</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <p>&#169; 2026 Acala Studio</p>
+    <p>Websites &#183; Management systems &#183; Custom software &#183; Student mentorship</p>
   </div>
 </footer>
 
-<!-- ══════ ADMIN ══════ -->
-<style>
-.ft-overlay{display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center;background:rgba(0,0,0,.95);backdrop-filter:blur(8px);padding:20px}
-.ft-overlay.open{display:flex}
-#ft-admin.open{display:flex}
-.ft-login-box{background:#141414;border:1px solid #2a2a2a;border-radius:8px;padding:42px 34px;width:320px;text-align:center;position:relative}
-.ft-login-logo{font-family:'Syne',sans-serif;font-size:22px;color:#e8a020;letter-spacing:1px;margin-bottom:4px;font-weight:800}
-.ft-login-sub{font-size:11px;color:#8a8578;letter-spacing:2px;margin-bottom:26px}
-.ft-login-box input{width:100%;background:#0c0c0c;border:1px solid #2a2a2a;color:#f0ede8;padding:10px 12px;border-radius:5px;font-size:13px;margin-bottom:10px;outline:none;font-family:'Barlow',sans-serif}
-.ft-login-box input:focus{border-color:#e8a020}
-.ft-login-btn{width:100%;background:#e8a020;color:#000;border:none;padding:12px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif}
-.ft-close-btn{position:absolute;top:12px;right:14px;background:none;border:none;color:#8a8578;font-size:20px;cursor:pointer;line-height:1}
-#ft-admin{display:none;position:fixed;inset:0;z-index:400;background:#060606;overflow:hidden;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.ft-topbar{background:#0c0c0c;border-bottom:1px solid #222;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
-.ft-layout{display:flex;flex:1;overflow:hidden}
-.ft-sidebar{width:218px;background:#0c0c0c;border-right:1px solid #222;display:flex;flex-direction:column;flex-shrink:0}
-.ft-sidebar-logo{padding:17px;font-family:'Syne',sans-serif;font-size:14px;color:#e8a020;letter-spacing:1px;border-bottom:1px solid #222;font-weight:800}
-.ft-sidebar-logo span{display:block;font-family:'Barlow',sans-serif;font-size:10px;color:#8a8578;letter-spacing:2px;margin-top:2px}
-.ft-nav-item{display:flex;align-items:center;gap:10px;padding:13px 18px;color:#8a8578;cursor:pointer;font-size:13px;border-left:2px solid transparent;transition:all .15s;font-family:'Barlow',sans-serif}
-.ft-nav-item:hover{color:#f0ede8;background:rgba(255,255,255,.02)}
-.ft-nav-item.active{color:#e8a020;border-left-color:#e8a020;background:rgba(232,160,32,.07)}
-.ft-sidebar-bottom{margin-top:auto;padding:14px;border-top:1px solid #222;display:flex;flex-direction:column;gap:7px}
-.ft-add-btn{background:#e8a020;color:#000;border:none;padding:11px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Barlow',sans-serif;transition:background .2s;width:100%}
-.ft-add-btn:hover{background:#f5c04a}
-.ft-logout-btn,.ft-back-btn{width:100%;background:transparent;border:1px solid #2a2a2a;color:#8a8578;padding:9px;border-radius:5px;font-size:11px;cursor:pointer;letter-spacing:.5px;font-family:'Barlow',sans-serif;transition:all .2s}
-.ft-logout-btn:hover{border-color:#e84040;color:#e84040}
-.ft-back-btn:hover{border-color:#f0ede8;color:#f0ede8}
-.ft-main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
-.ft-content{padding:20px;flex:1;overflow-y:auto}
-.ft-page-title{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;color:#f0ede8}
-.ft-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
-.ft-stat{background:#141414;border:1px solid #222;border-radius:8px;padding:16px}
-.ft-stat-label{font-size:11px;color:#8a8578;margin-bottom:6px;font-family:'Barlow',sans-serif}
-.ft-stat-num{font-family:'Syne',sans-serif;font-size:30px;font-weight:700;line-height:1}
-.ft-stat.gold .ft-stat-num{color:#e8a020}
-.ft-stat.green .ft-stat-num{color:#1db954}
-.ft-stat.red .ft-stat-num{color:#e84040}
-.ft-stat.blue .ft-stat-num{color:#3b82f6}
-.ft-due-card{background:#141414;border:1px solid #222;border-radius:8px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;border-left:3px solid #e8a020;flex-wrap:wrap}
-.ft-due-card.overdue{border-left-color:#e84040}
-.ft-due-name{font-size:14px;font-weight:600;color:#f0ede8}
-.ft-due-gym{font-size:12px;color:#8a8578;margin-top:2px}
-.ft-due-plan{font-size:11px;color:#555;margin-top:4px}
-.ft-table-wrap{background:#141414;border:1px solid #222;border-radius:8px;overflow:hidden}
-.ft-table-header{padding:14px 18px;border-bottom:1px solid #222;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-table.ft-table{width:100%;border-collapse:collapse}
-table.ft-table thead tr{background:#0c0c0c}
-table.ft-table th{padding:10px 14px;text-align:left;font-size:11px;color:#8a8578;font-weight:400;border-bottom:1px solid #222;font-family:'Barlow',sans-serif;white-space:nowrap}
-table.ft-table td{padding:12px 14px;border-bottom:1px solid #222;vertical-align:middle;font-size:12.5px;font-family:'Barlow',sans-serif;color:#f0ede8}
-table.ft-table tbody tr:last-child td{border-bottom:none}
-table.ft-table tbody tr:hover td{background:rgba(255,255,255,.02)}
-.ft-badge{display:inline-flex;align-items:center;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;white-space:nowrap}
-.ft-badge.green{background:#0a1f10;color:#1db954}
-.ft-badge.red{background:#1f0a0a;color:#e84040}
-.ft-badge.amber{background:#1f1508;color:#e8a020}
-.ft-badge.grey{background:#1a1a1a;color:#8a8578}
-.ft-action-btns{display:flex;gap:4px;flex-wrap:wrap}
-.ft-act-btn{background:#1a1a1a;border:1px solid #2a2a2a;color:#8a8578;padding:5px 10px;border-radius:4px;font-size:11px;cursor:pointer;transition:all .15s;font-family:'Barlow',sans-serif;white-space:nowrap}
-.ft-act-btn:hover{border-color:#e8a020;color:#e8a020}
-.ft-act-btn.success:hover{border-color:#1db954;color:#1db954}
-.ft-act-btn.danger:hover{border-color:#e84040;color:#e84040}
-.ft-empty{text-align:center;padding:40px;color:#8a8578;font-size:13px;font-family:'Barlow',sans-serif}
-.ft-modal-wrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:600;align-items:center;justify-content:center;padding:20px}
-.ft-modal-wrap.open{display:flex}
-.ft-modal{background:#141414;border:1px solid #2a2a2a;border-radius:8px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto}
-.ft-modal-head{padding:16px 20px;border-bottom:1px solid #222;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#141414;z-index:2}
-.ft-modal-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#f0ede8}
-.ft-modal-body{padding:18px}
-.ft-modal-foot{padding:12px 20px;border-top:1px solid #222;display:flex;gap:8px;justify-content:flex-end}
-.ft-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.ft-form-row.full{grid-template-columns:1fr}
-.ft-form-group{display:flex;flex-direction:column;gap:4px}
-.ft-form-label{font-size:11px;color:#8a8578;font-family:'Barlow',sans-serif}
-.ft-form-input,.ft-form-select{background:#0c0c0c;border:1px solid #2a2a2a;color:#f0ede8;padding:9px 11px;border-radius:5px;font-size:12.5px;outline:none;transition:border-color .2s;width:100%;font-family:'Barlow',sans-serif}
-.ft-form-input:focus,.ft-form-select:focus{border-color:#e8a020}
-.ft-form-select option{background:#0c0c0c}
-.ft-btn-save{background:#e8a020;color:#000;border:none;padding:10px 22px;border-radius:5px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif}
-.ft-btn-cancel{background:transparent;border:1px solid #2a2a2a;color:#8a8578;padding:10px 16px;border-radius:5px;font-size:12.5px;cursor:pointer;font-family:'Barlow',sans-serif}
-.ft-btn-cancel:hover{border-color:#f0ede8;color:#f0ede8}
-.ft-reminder-card{background:#141414;border:1px solid #222;border-radius:8px;padding:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:10px;flex-wrap:wrap}
-.ft-reminder-info{flex:1;min-width:180px}
-.ft-toast{position:fixed;bottom:22px;right:22px;z-index:700;background:#1a1a1a;border:1px solid #2a2a2a;color:#f0ede8;padding:10px 16px;border-radius:7px;font-size:12.5px;transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none;font-family:'Barlow',sans-serif}
-.ft-toast.show{transform:translateY(0);opacity:1}
-.ft-toast.success{border-left:3px solid #1db954}
-.ft-toast.error{border-left:3px solid #e84040}
-@media(max-width:768px){
-  .ft-sidebar{display:none}
-  .ft-stats{grid-template-columns:1fr 1fr}
-  .ft-form-row{grid-template-columns:1fr}
-}
-</style>
-
-<div class="ft-overlay" id="ft-login">
-  <div class="ft-login-box">
-    <button class="ft-close-btn" onclick="closeFTLogin()" aria-label="Close">&#10005;</button>
-    <div class="ft-login-logo">FitTech</div>
-    <div class="ft-login-sub">Client manager</div>
-    <input type="text" id="ft-user" placeholder="Username" autocomplete="username"/>
-    <input type="password" id="ft-pass" placeholder="Password" autocomplete="current-password"/>
-    <button class="ft-login-btn" onclick="doFTLogin()">Open</button>
-    <div id="ft-login-err" style="color:#e84040;font-size:11.5px;margin-top:8px;min-height:16px"></div>
-  </div>
-</div>
-
-<div id="ft-admin">
-  <div class="ft-topbar">
-    <div class="ft-page-title" id="ft-page-title">Dashboard</div>
-    <button class="ft-add-btn" onclick="ftOpenAddClient()" style="width:auto;padding:9px 18px">Add client</button>
-  </div>
-  <div class="ft-layout">
-    <div class="ft-sidebar">
-      <div class="ft-sidebar-logo">FitTech<span>Client manager</span></div>
-      <nav style="padding-top:6px">
-        <div class="ft-nav-item active" data-page="dashboard" onclick="ftShowPage('dashboard')">Dashboard</div>
-        <div class="ft-nav-item" data-page="clients" onclick="ftShowPage('clients')">Clients</div>
-        <div class="ft-nav-item" data-page="payments" onclick="ftShowPage('payments')">Payments</div>
-        <div class="ft-nav-item" data-page="reminders" onclick="ftShowPage('reminders')">Reminders</div>
-      </nav>
-      <div class="ft-sidebar-bottom">
-        <button class="ft-add-btn" onclick="ftOpenAddClient()">Add client</button>
-        <button class="ft-back-btn" onclick="doFTLogout()">Back to website</button>
-        <button class="ft-logout-btn" onclick="doFTLogout()">Log out</button>
-      </div>
-    </div>
-    <div class="ft-main">
-      <div class="ft-content">
-        <div id="ft-page-dashboard">
-          <div class="ft-stats">
-            <div class="ft-stat gold"><div class="ft-stat-label">Total clients</div><div class="ft-stat-num" id="ft-stat-total">0</div></div>
-            <div class="ft-stat green"><div class="ft-stat-label">Active</div><div class="ft-stat-num" id="ft-stat-active">0</div></div>
-            <div class="ft-stat red"><div class="ft-stat-label">Due / overdue</div><div class="ft-stat-num" id="ft-stat-due">0</div></div>
-            <div class="ft-stat blue"><div class="ft-stat-label">This month</div><div class="ft-stat-num" id="ft-stat-rev">0</div></div>
-            <div class="ft-stat gold"><div class="ft-stat-label">Total collected</div><div class="ft-stat-num" id="ft-stat-totalrev">0</div></div>
-          </div>
-          <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:12px;color:#f0ede8">Due this week</div>
-          <div id="ft-due-cards"></div>
-        </div>
-        <div id="ft-page-clients" style="display:none">
-          <div class="ft-table-wrap">
-            <div class="ft-table-header"><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#f0ede8">All clients</div></div>
-            <div style="overflow-x:auto">
-              <table class="ft-table"><thead><tr><th>Owner</th><th>Business</th><th>Plan</th><th>Next payment</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="ft-clients-tbody"></tbody></table>
-            </div>
-          </div>
-        </div>
-        <div id="ft-page-payments" style="display:none">
-          <div class="ft-table-wrap">
-            <div class="ft-table-header"><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#f0ede8">All payments</div></div>
-            <div style="overflow-x:auto">
-              <table class="ft-table"><thead><tr><th>Client</th><th>Amount</th><th>Plan</th><th>Month</th><th>Date</th></tr></thead>
-              <tbody id="ft-payments-tbody"></tbody></table>
-            </div>
-          </div>
-        </div>
-        <div id="ft-page-reminders" style="display:none">
-          <div style="font-size:13px;color:#8a8578;margin-bottom:16px;font-family:'Barlow',sans-serif">Clients with a payment due in the next seven days. One tap sends the reminder.</div>
-          <div id="ft-reminders-list"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="ft-modal-wrap" id="ft-client-modal">
-  <div class="ft-modal">
-    <div class="ft-modal-head"><div class="ft-modal-title" id="ft-modal-title">Add client</div><button class="ft-close-btn" onclick="ftCloseModal('ft-client-modal')" style="position:static" aria-label="Close">&#10005;</button></div>
-    <div class="ft-modal-body">
-      <input type="hidden" id="ft-edit-id"/>
-      <div class="ft-form-row">
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-c-name">Owner name</label><input class="ft-form-input" id="ft-c-name" placeholder="Sandeep"/></div>
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-c-phone">Phone</label><input class="ft-form-input" id="ft-c-phone" placeholder="10 digits" maxlength="10" inputmode="numeric"/></div>
-      </div>
-      <div class="ft-form-row full">
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-c-gym">Business name</label><input class="ft-form-input" id="ft-c-gym" placeholder="SD Fitness"/></div>
-      </div>
-      <div class="ft-form-row">
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-c-plan">Plan</label>
-          <select class="ft-form-select" id="ft-c-plan">
-            <option value="website">Website only</option>
-            <option value="crm">CRM only</option>
-            <option value="website-crm" selected>Website + CRM</option>
-            <option value="maintenance">Maintenance</option>
-            <option value="mentorship">Student mentorship</option>
-          </select>
-        </div>
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-c-status">Status</label>
-          <select class="ft-form-select" id="ft-c-status"><option value="active">Active</option><option value="inactive">Inactive</option></select>
-        </div>
-      </div>
-      <div class="ft-form-row">
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-c-start">Start date</label><input class="ft-form-input" type="date" id="ft-c-start"/></div>
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-c-amount">Amount paid</label><input class="ft-form-input" type="number" id="ft-c-amount" placeholder="0"/></div>
-      </div>
-      <div class="ft-form-row full">
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-c-notes">Notes</label><input class="ft-form-input" id="ft-c-notes" placeholder="Monthly Marathi content update agreed"/></div>
-      </div>
-    </div>
-    <div class="ft-modal-foot"><button class="ft-btn-cancel" onclick="ftCloseModal('ft-client-modal')">Cancel</button><button class="ft-btn-save" onclick="ftSaveClient()">Save client</button></div>
-  </div>
-</div>
-
-<div class="ft-modal-wrap" id="ft-pay-modal">
-  <div class="ft-modal" style="max-width:360px">
-    <div class="ft-modal-head"><div class="ft-modal-title">Record payment</div><button class="ft-close-btn" onclick="ftCloseModal('ft-pay-modal')" style="position:static" aria-label="Close">&#10005;</button></div>
-    <div class="ft-modal-body">
-      <input type="hidden" id="ft-pay-id"/>
-      <div style="font-size:13px;color:#e8a020;margin-bottom:14px;font-family:'Barlow',sans-serif" id="ft-pay-name"></div>
-      <div class="ft-form-row">
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-pay-amount">Amount</label><input class="ft-form-input" type="number" id="ft-pay-amount"/></div>
-        <div class="ft-form-group"><label class="ft-form-label" for="ft-pay-date">Date</label><input class="ft-form-input" type="date" id="ft-pay-date"/></div>
-      </div>
-    </div>
-    <div class="ft-modal-foot"><button class="ft-btn-cancel" onclick="ftCloseModal('ft-pay-modal')">Cancel</button><button class="ft-btn-save" onclick="ftSavePayment()">Save payment</button></div>
-  </div>
-</div>
-
-<div class="ft-toast" id="ft-toast"></div>
-
-<script>
-function openMenu(){document.getElementById('mob-menu').classList.add('open');document.body.style.overflow='hidden';}
-function closeMenu(){document.getElementById('mob-menu').classList.remove('open');document.body.style.overflow='';}
-function openFTLogin(){document.getElementById('ft-login').classList.add('open');}
-function closeFTLogin(){document.getElementById('ft-login').classList.remove('open');document.getElementById('ft-login-err').textContent='';}
-function doFTLogin(){
-  var u=document.getElementById('ft-user').value.trim();
-  var p=document.getElementById('ft-pass').value.trim();
-  if(u==='fittech'&&p==='FitTech@2026'){
-    closeFTLogin();
-    document.getElementById('ft-admin').classList.add('open');
-    document.body.style.overflow='hidden';
-    ftShowPage('dashboard');
-  } else {document.getElementById('ft-login-err').textContent='Username or password is wrong.';}
-}
-function doFTLogout(){document.getElementById('ft-admin').classList.remove('open');document.body.style.overflow='';}
-document.addEventListener('DOMContentLoaded',function(){
-  var lu=document.getElementById('ft-user'),lp=document.getElementById('ft-pass');
-  if(lu)lu.addEventListener('keydown',function(e){if(e.key==='Enter')doFTLogin();});
-  if(lp)lp.addEventListener('keydown',function(e){if(e.key==='Enter')doFTLogin();});
-  var st=document.getElementById('ft-c-start');if(st)st.value=ftToday();
-});
-document.addEventListener('click',function(e){
-  if(e.target.classList.contains('ft-overlay')||e.target.classList.contains('ft-modal-wrap'))e.target.classList.remove('open');
-});
-
-/* ── DATA (stored in this browser only) ── */
-var ftClients=[],ftPayments=[];
-try{
-  ftClients=JSON.parse(localStorage.getItem('ft_clients')||'[]');
-  ftPayments=JSON.parse(localStorage.getItem('ft_payments')||'[]');
-}catch(e){ftClients=[];ftPayments=[];}
-function ftSave(){
-  try{
-    localStorage.setItem('ft_clients',JSON.stringify(ftClients));
-    localStorage.setItem('ft_payments',JSON.stringify(ftPayments));
-  }catch(e){ftToast('Could not save to this browser.','error');}
-}
-
-/* ── UTILS ── */
-function ftToday(){return new Date().toISOString().split('T')[0];}
-function ftFmt(d){if(!d)return'\u2014';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
-function ftDaysUntil(d){return Math.ceil((new Date(d)-new Date(ftToday()))/864e5);}
-function ftAddMonths(d,n){var dt=new Date(d);dt.setMonth(dt.getMonth()+n);return dt.toISOString().split('T')[0];}
-function ftMoney(n){return '\u20B9'+Number(n||0).toLocaleString('en-IN');}
-function ftEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-
-var FT_PLANS={'website':'Website only','crm':'CRM only','website-crm':'Website + CRM','maintenance':'Maintenance','mentorship':'Student mentorship'};
-
-/* ── PAGES ── */
-function ftShowPage(name){
-  ['dashboard','clients','payments','reminders'].forEach(function(p){
-    var el=document.getElementById('ft-page-'+p);if(el)el.style.display='none';
-  });
-  document.querySelectorAll('.ft-nav-item').forEach(function(n){n.classList.remove('active');});
-  var pg=document.getElementById('ft-page-'+name);if(pg)pg.style.display='block';
-  var nav=document.querySelector('.ft-nav-item[data-page="'+name+'"]');if(nav)nav.classList.add('active');
-  document.getElementById('ft-page-title').textContent=
-    name==='dashboard'?'Dashboard':name==='clients'?'Clients':name==='payments'?'Payments':'Reminders';
-  if(name==='clients')renderFTClients();
-  else if(name==='payments')renderFTPayments();
-  else if(name==='reminders')renderFTReminders();
-  else renderFTDash();
-}
-function ftOpenModal(id){document.getElementById(id).classList.add('open');}
-function ftCloseModal(id){document.getElementById(id).classList.remove('open');}
-function ftToast(msg,type){
-  var t=document.getElementById('ft-toast');
-  t.textContent=msg;t.className='ft-toast '+(type||'success')+' show';
-  setTimeout(function(){t.classList.remove('show');},2800);
-}
-
-/* ── CLIENTS ── */
-function ftOpenAddClient(){
-  document.getElementById('ft-edit-id').value='';
-  document.getElementById('ft-modal-title').textContent='Add client';
-  ['ft-c-name','ft-c-gym','ft-c-phone','ft-c-notes','ft-c-amount'].forEach(function(id){document.getElementById(id).value='';});
-  document.getElementById('ft-c-plan').value='website-crm';
-  document.getElementById('ft-c-start').value=ftToday();
-  document.getElementById('ft-c-status').value='active';
-  ftOpenModal('ft-client-modal');
-}
-function ftEditClient(id){
-  var c=ftClients.filter(function(x){return x.id===id;})[0];if(!c)return;
-  document.getElementById('ft-edit-id').value=id;
-  document.getElementById('ft-modal-title').textContent='Edit client';
-  document.getElementById('ft-c-name').value=c.name;
-  document.getElementById('ft-c-gym').value=c.gym;
-  document.getElementById('ft-c-phone').value=c.phone;
-  document.getElementById('ft-c-plan').value=c.plan;
-  document.getElementById('ft-c-start').value=c.start;
-  document.getElementById('ft-c-amount').value='';
-  document.getElementById('ft-c-notes').value=c.notes||'';
-  document.getElementById('ft-c-status').value=c.status||'active';
-  ftOpenModal('ft-client-modal');
-}
-function ftSaveClient(){
-  var name=document.getElementById('ft-c-name').value.trim();
-  var gym=document.getElementById('ft-c-gym').value.trim();
-  var phone=document.getElementById('ft-c-phone').value.trim();
-  var plan=document.getElementById('ft-c-plan').value;
-  var start=document.getElementById('ft-c-start').value||ftToday();
-  var amount=parseFloat(document.getElementById('ft-c-amount').value)||0;
-  var notes=document.getElementById('ft-c-notes').value.trim();
-  var status=document.getElementById('ft-c-status').value;
-  if(!name||!gym||!phone){ftToast('Name, business and phone are needed.','error');return;}
-  var renewal=ftAddMonths(start,1);
-  var editId=document.getElementById('ft-edit-id').value;
-  if(editId){
-    for(var i=0;i<ftClients.length;i++){
-      if(ftClients[i].id===editId){
-        ftClients[i].name=name;ftClients[i].gym=gym;ftClients[i].phone=phone;
-        ftClients[i].plan=plan;ftClients[i].start=start;ftClients[i].renewal=renewal;
-        ftClients[i].notes=notes;ftClients[i].status=status;
-      }
-    }
-    ftToast('Client updated.');
-  } else {
-    var id='c_'+Date.now();
-    ftClients.push({id:id,name:name,gym:gym,phone:phone,plan:plan,start:start,renewal:renewal,notes:notes,status:status,joined:ftToday()});
-    if(amount>0)ftPayments.push({id:'p_'+Date.now(),clientId:id,clientName:name,gym:gym,amount:amount,plan:plan,date:ftToday(),month:ftToday().slice(0,7)});
-    ftToast('Client added.');
-  }
-  ftSave();ftCloseModal('ft-client-modal');renderFTAll();
-}
-function ftDeleteClient(id){
-  if(!confirm('Delete this client and their payment history? This cannot be undone.'))return;
-  ftClients=ftClients.filter(function(c){return c.id!==id;});
-  ftPayments=ftPayments.filter(function(p){return p.clientId!==id;});
-  ftSave();renderFTAll();ftToast('Client deleted.');
-}
-
-/* ── PAYMENTS ── */
-function ftCollectPayment(id){
-  var c=ftClients.filter(function(x){return x.id===id;})[0];if(!c)return;
-  document.getElementById('ft-pay-id').value=id;
-  document.getElementById('ft-pay-name').textContent=c.name+' \u2014 '+c.gym;
-  document.getElementById('ft-pay-amount').value='';
-  document.getElementById('ft-pay-date').value=ftToday();
-  ftOpenModal('ft-pay-modal');
-}
-function ftSavePayment(){
-  var id=document.getElementById('ft-pay-id').value;
-  var amount=parseFloat(document.getElementById('ft-pay-amount').value)||0;
-  var date=document.getElementById('ft-pay-date').value||ftToday();
-  var c=ftClients.filter(function(x){return x.id===id;})[0];if(!c)return;
-  if(amount<=0){ftToast('Enter an amount.','error');return;}
-  ftPayments.push({id:'p_'+Date.now(),clientId:id,clientName:c.name,gym:c.gym,amount:amount,plan:c.plan,date:date,month:date.slice(0,7)});
-  c.renewal=ftAddMonths(date,1);c.status='active';
-  ftSave();ftCloseModal('ft-pay-modal');renderFTAll();ftToast('Payment recorded.');
-}
-
-/* ── RENDER ── */
-function renderFTDash(){
-  var active=ftClients.filter(function(c){return c.status==='active';});
-  var due=ftClients.filter(function(c){var d=ftDaysUntil(c.renewal);return c.status==='active'&&d<=7&&d>=0;});
-  var overdue=ftClients.filter(function(c){return c.status==='active'&&ftDaysUntil(c.renewal)<0;});
-  var totalRev=ftPayments.reduce(function(s,p){return s+p.amount;},0);
-  var thisMonth=ftToday().slice(0,7);
-  var monthRev=ftPayments.filter(function(p){return p.month===thisMonth;}).reduce(function(s,p){return s+p.amount;},0);
-  document.getElementById('ft-stat-total').textContent=ftClients.length;
-  document.getElementById('ft-stat-active').textContent=active.length;
-  document.getElementById('ft-stat-due').textContent=due.length+overdue.length;
-  document.getElementById('ft-stat-rev').textContent=ftMoney(monthRev);
-  document.getElementById('ft-stat-totalrev').textContent=ftMoney(totalRev);
-  var html='';
-  if(due.length+overdue.length===0){
-    html='<div style="color:#8a8578;font-size:13px">Nothing due in the next seven days.</div>';
-  } else {
-    html=overdue.map(function(c){
-      return '<div class="ft-due-card overdue"><div><div class="ft-due-name">'+ftEsc(c.name)+'</div><div class="ft-due-gym">'+ftEsc(c.gym)+'</div><div class="ft-due-plan">'+(FT_PLANS[c.plan]||c.plan)+'</div></div>'+
-      '<div style="text-align:right"><div style="color:#e84040;font-size:12px;font-weight:600">Overdue</div><div style="font-size:11px;color:#8a8578">'+ftFmt(c.renewal)+'</div>'+
-      '<button class="ft-act-btn success" style="margin-top:6px" onclick="ftCollectPayment(\''+c.id+'\')">Record payment</button></div></div>';
-    }).join('')+due.map(function(c){
-      var d=ftDaysUntil(c.renewal);
-      return '<div class="ft-due-card"><div><div class="ft-due-name">'+ftEsc(c.name)+'</div><div class="ft-due-gym">'+ftEsc(c.gym)+'</div><div class="ft-due-plan">'+(FT_PLANS[c.plan]||c.plan)+'</div></div>'+
-      '<div style="text-align:right"><div style="color:#e8a020;font-size:20px;font-weight:700">'+d+'d</div><div style="font-size:11px;color:#8a8578">'+ftFmt(c.renewal)+'</div>'+
-      '<button class="ft-act-btn success" style="margin-top:6px" onclick="ftCollectPayment(\''+c.id+'\')">Record payment</button></div></div>';
-    }).join('');
-  }
-  document.getElementById('ft-due-cards').innerHTML=html;
-}
-function renderFTClients(){
-  var tbody=document.getElementById('ft-clients-tbody');
-  if(!ftClients.length){tbody.innerHTML='<tr><td colspan="6"><div class="ft-empty">No clients yet. Add your first one.</div></td></tr>';return;}
-  tbody.innerHTML=ftClients.map(function(c){
-    var d=ftDaysUntil(c.renewal),isActive=c.status==='active';
-    var isOverdue=isActive&&d<0,isDue=isActive&&d>=0&&d<=7;
-    var sb=isOverdue?'<span class="ft-badge red">Overdue</span>':isDue?'<span class="ft-badge amber">'+d+'d left</span>':isActive?'<span class="ft-badge green">Active</span>':'<span class="ft-badge grey">Inactive</span>';
-    return '<tr><td><div style="font-weight:500">'+ftEsc(c.name)+'</div><div style="font-size:11px;color:#8a8578">'+ftEsc(c.phone)+'</div></td>'+
-      '<td>'+ftEsc(c.gym)+'</td>'+
-      '<td style="font-size:12px;color:#8a8578">'+(FT_PLANS[c.plan]||c.plan)+'</td>'+
-      '<td style="font-size:12px;color:'+(isOverdue?'#e84040':isDue?'#e8a020':'#8a8578')+'">'+ftFmt(c.renewal)+'</td>'+
-      '<td>'+sb+'</td>'+
-      '<td><div class="ft-action-btns">'+
-      '<button class="ft-act-btn" onclick="ftEditClient(\''+c.id+'\')">Edit</button>'+
-      '<button class="ft-act-btn success" onclick="ftCollectPayment(\''+c.id+'\')">Payment</button>'+
-      '<button class="ft-act-btn danger" onclick="ftDeleteClient(\''+c.id+'\')">Delete</button>'+
-      '</div></td></tr>';
-  }).join('');
-}
-function renderFTPayments(){
-  var tbody=document.getElementById('ft-payments-tbody');
-  if(!ftPayments.length){tbody.innerHTML='<tr><td colspan="5"><div class="ft-empty">No payments recorded yet.</div></td></tr>';return;}
-  tbody.innerHTML=ftPayments.slice().reverse().map(function(p){
-    return '<tr><td><div style="font-weight:500">'+ftEsc(p.clientName)+'</div><div style="font-size:11px;color:#8a8578">'+ftEsc(p.gym)+'</div></td>'+
-      '<td style="color:#1db954;font-weight:600">'+ftMoney(p.amount)+'</td>'+
-      '<td style="font-size:12px;color:#8a8578">'+(FT_PLANS[p.plan]||p.plan)+'</td>'+
-      '<td style="font-size:12px;color:#8a8578">'+p.month+'</td>'+
-      '<td style="font-size:12px;color:#8a8578">'+ftFmt(p.date)+'</td></tr>';
-  }).join('');
-}
-function renderFTReminders(){
-  var due=ftClients.filter(function(c){return c.status==='active'&&ftDaysUntil(c.renewal)<=7;});
-  var el=document.getElementById('ft-reminders-list');
-  if(!due.length){el.innerHTML='<div style="color:#8a8578;font-size:13px;padding:18px 0">Nothing due in the next seven days.</div>';return;}
-  el.innerHTML=due.map(function(c){
-    var d=ftDaysUntil(c.renewal);
-    var msg='Hello '+c.name+' ji,\n\nYash here from FitTech Services.\n\nYour monthly payment for '+c.gym+' is due on '+ftFmt(c.renewal)+'.\n\nPlease send it across when you get a moment so the service stays running without a break.\n\nThank you!';
-    return '<div class="ft-reminder-card"><div class="ft-reminder-info">'+
-      '<div style="font-weight:600;font-size:14px">'+ftEsc(c.name)+'</div>'+
-      '<div style="font-size:12px;color:#8a8578;margin-top:2px">'+ftEsc(c.gym)+' \u00B7 '+(FT_PLANS[c.plan]||c.plan)+'</div>'+
-      '<div style="font-size:12px;color:'+(d<0?'#e84040':'#e8a020')+';margin-top:4px">'+(d<0?'Overdue':'Due in '+d+' days')+' \u2014 '+ftFmt(c.renewal)+'</div>'+
-      (c.notes?'<div style="font-size:12px;color:#8a8578;margin-top:6px;background:#1a1a1a;padding:6px 9px;border-radius:4px">'+ftEsc(c.notes)+'</div>':'')+
-      '</div><div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">'+
-      '<a href="https://wa.me/91'+encodeURIComponent(c.phone)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener" class="ft-act-btn success" style="text-decoration:none;text-align:center">Send WhatsApp</a>'+
-      '<button class="ft-act-btn" onclick="ftCollectPayment(\''+c.id+'\')">Record payment</button>'+
-      '</div></div>';
-  }).join('');
-}
-function renderFTAll(){
-  renderFTDash();
-  var open=document.querySelector('#ft-admin [id^="ft-page-"]:not([style*="none"])');
-  if(open){
-    var n=open.id.replace('ft-page-','');
-    if(n==='clients')renderFTClients();
-    else if(n==='payments')renderFTPayments();
-    else if(n==='reminders')renderFTReminders();
-  }
-}
-</script>
 </body>
 </html>
